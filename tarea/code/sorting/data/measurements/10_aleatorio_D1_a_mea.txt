@@ -1,0 +1,6 @@
+QuickSort -> Tiempo (ms): 38 
+Memoria usada: 0 
+MergeSort -> Tiempo (ms): 19 
+Memoria usada: 0 
+Sort -> Tiempo (ms): 15 
+Memoria usada: 0 

@@ -1,0 +1,90 @@
+%\begin{mdframed}
+%    \textbf{La extensión máxima para esta sección es de 4 páginas.} Si utiliza menos páginas y explica bien sus resultados, es preferible.
+%\end{mdframed}
+
+%Presente sus resultados mediante \textbf{tablas y gráficos}. Cada tabla o gráfico debe estar referenciado en el texto, con una breve descripción de lo que se observa y por qué es relevante.
+
+%\textbf{Es necesario automatizar la generación de las gráficas}, ya que es imprescindible que se pueda confirmar que las visualizaciones presentadas son producto de los datos generados por sus algoritmos.
+
+%Escoja las gráficas más representativas y que muestren de manera clara los resultados obtenidos. Esta elección es parte de lo que se evaluará en la sección de presentación de resultados.
+
+\subsection{Algoritmos de ordenamiento}
+ 
+\subsubsection{Medición de tiempo de ejecución}
+   
+\begin{figure}[H]
+    \centering
+    % Aquí va la ruta relativa exacta
+    \includegraphics[width=0.8\textwidth]{../code/sorting/data/plots/sorting_time_plot_promedio.png}
+    \caption{Gráfico del tiempo de ejecución promedio para los algoritmos de ordenamiento.}
+    \label{fig:sorting_time}
+\end{figure}
+
+Por el gráfico puede verse que las tres líneas suben casi en paralelo, esto es debido a que los algoritmos Sort y MergeSort tienen un tiempo de ejecución perteneciente a O(nlogn), mientras que para QuickSort, a pesar de ser O(n$^2$), su tiempo de ejecución promedio también es O(nlogn). \\
+Esto quiere decir que todos estos algoritmos de ordenamiento tienen un ritmo de crecimiento similar, por lo que naturalmente sus tiempos de ejecución irán casi en paralelo.
+\\
+Se puede observar que al aumentar la cantidad de elementos de los arreglos a ordenar, hay una tendecia clara de qué algoritmo es más veloz, siendo QuickSort el ganador, seguido por std::sort y dejando como el más lento a MergeSort.
+Se ve que std:sort tiende a estar en un punto intermedio entre MergeSort y QuickSort, esto podría deberse a que el sort de C++ es un algoritmo ``híbrido'', es decir que dependiendo del caso puede elegir que algoritmo de ordenamiento usar, eso provoca que su tiempo de ejecución no sea tan lento como MergeSort y además garantiza que su peor caso no llega a ser n$^2$ como con QuickSort, aunque esto último no es visible en el gráfico.
+
+
+
+
+
+\subsubsection{Medición de espacio extra utilizado}
+
+
+
+\begin{figure}[H]
+    \centering
+    % Aquí va la ruta relativa exacta
+    \includegraphics[width=0.8\textwidth]{../code/sorting/data/plots/sorting_memory_plot_promedio.png}
+    \caption{Gráfico del espacio extra promedio utilizado para los algoritmos de ordenamiento.}
+    \label{fig:sorting_memory}
+\end{figure}
+
+Debido al método usado para medir el espacio extra utilizado, el gráfico no muestra con claridad cuanta memoria usó cada algoritmo. Eso podría deberse a como el sistema operativo maneja el uso de memoria, una posibilidad es que automaticamente asigne una memoria máxima que cada algoritmo puede usar, y solo cuando se llena esa memoria, y el programa pide más memoria para trabajar, solo ahí es que podemos notar que el algoritmo está usando memoria extra.
+\\
+A pesar de el problema que conlleva lo mencionado anteriormente, sí es posible sacar ciertas conclusiones con lo que se muestra en el gráfico.
+Cuando el tamaño de los arreglos a ordenar crece, eventualmente std::sort y MergeSort están obligados a pedir más memoria al sistema operativo, y es entonces que podemos ver esa alza en las líneas del gráfico. Debido a que MergeSort usa espacio extra O(n), necesita pedir más memoria que std::sort, el cual en promedio tiene complejidad espacial O(logn). Por como es la implementación de QuickSort, se sabe que también usa memoria extra, sin embargo, en este caso parece no utilizar la suficiente como para tener que necesitar pedir más memoria al sistema.
+
+
+
+
+
+\subsection{Algoritmos de multiplicación de matrices}
+
+
+\subsubsection{Medición de tiempo de ejecución}
+
+\begin{figure}[H]
+    \centering
+    % Aquí va la ruta relativa exacta
+    \includegraphics[width=0.8\textwidth]{../code/matrix_multiplication/data/plots/matrix_time_plot_promedio.png}
+    \caption{Gráfico del tiempo de ejecución promedio para los algoritmos de multiplicación de matrices.}
+    \label{fig:matrix_time}
+\end{figure}
+
+
+Es sabido que el algoritmo Strassen para multiplicación de matrices es más eficiente que el algoritmo Naive, sin embargo, en el gráfico se ve claramente lo contrario, siendo Naive en ocasiones decenas de veces más veloz que Strassen.
+\\
+Eso ocurre debido a la implementación se hizo en este caso para cada uno de los algoritmos, ocurriendo que el algoritmo Strassen, al medir su tiempo de ejecución tiene una variable ``oculta'', un número muy grande que multiplica su complejidad O(n$^{2.808}$) y es debido a esta constante que Naive es mucho más rápido para todos los tamaños.
+
+
+
+
+\subsubsection{Medición de espacio extra utilizado}
+
+
+\begin{figure}[H]
+    \centering
+    % Aquí va la ruta relativa exacta
+    \includegraphics[width=0.8\textwidth]{../code/matrix_multiplication/data/plots/matrix_memory_plot_promedio.png}
+    \caption{Gráfico del espacio extra promedio utilizado para los algoritmos de multiplicación de matrices.}
+    \label{fig:matrix_memory}
+\end{figure}
+
+Debido al método usado para medir el espacio extra utilizado, el gráfico no muestra con claridad cuanta memoria usó cada algoritmo. Eso podría deberse a como el sistema operativo maneja el uso de memoria, una posibilidad es que automaticamente asigne una memoria máxima que cada algoritmo puede usar, y es cuando se llena esa memoria y el programa pide más memoria para trabajar, solo ahí es que podemos notar que el algoritmo está usando memoria extra.
+\\
+A pesar de el problema que conlleva lo mencionado anteriormente, sí es posible sacar ciertas conclusiones con lo que se muestra en el gráfico.
+Puede notarse que Strassen necesita pedir mucha memoria extra al sistema operativo, mientras que Naive no usa memoria extra, eso era de esperarse debido a la implementación de cada uno de los algoritmos.
+
